@@ -5,12 +5,40 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekJSON"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="550" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-      
+        <DataGrid Grid.Column="1" x:Name="dataGrid"/>
+        <StackPanel Grid.Column="0">
+            <Label Content="Cím"/>
+            <TextBox x:Name="cim" Text="Harry Potter" Margin="5"/>
+            
+            <Label Content="Szerzők"/>
+            <TextBox x:Name="szerzok" Text="J.K. Rowling" Margin="5"/>
+            
+            <Label Content="Kiadó neve"/>
+            <TextBox x:Name="kiadoNev" Text="Animus" Margin="5"/>
+
+            <Label Content="Kiadás éve"/>
+            <TextBox x:Name="kiadasEv" Text="1999" Margin="5"/>
+
+            <Label Content="Ország"/>
+            <TextBox x:Name="orszag" Text="Magyarország" Margin="5"/>
+
+            <Label Content="Oldalszám"/>
+            <TextBox x:Name="oldalSzam" Text="400" Margin="5"/>
+
+            <Label Content="Kategóriák"/>
+            <TextBox x:Name="kategoriak" Text="Fantasy, Dráma" Margin="5"/>
+
+            <Label Content="Ár"/>
+            <TextBox x:Name="ar" Text="12000" Margin="5"/>
+
+            <Label Content="Elkészült"/>
+            <TextBox x:Name="elkeszult" Text="true" Margin="5"/>
+        </StackPanel>
     </Grid>
 </Window>
