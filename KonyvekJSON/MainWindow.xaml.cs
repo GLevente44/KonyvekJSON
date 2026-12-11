@@ -55,5 +55,33 @@ namespace KonyvekJSON
             string fajlba = JsonSerializer.Serialize(konyvek);
             File.WriteAllText("konvyek.json", fajlba);
         }
+
+
+        private void Kiiras()
+        {
+            dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize(konyvek);
+            File.WriteAllText("diakok.json", fajlba);
+        }
+
+        private void Torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Konyv)
+            {
+                var k = dataGrid.SelectedItem as Konyv;
+                konyvek.Remove(k);
+                Kiiras();
+            }
+        }
+
+
+
+
+
     }
 }

@@ -53,6 +53,7 @@
             <TextBox x:Name="elkeszult" Text="true" Margin="5"/>
 
             <Button Content="Hozzáadás" Click="Hozzaadas" Margin="5"/>
+            <Button Content="Törlés" Click="Torles" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>
