@@ -23,23 +23,31 @@ namespace KonyvekJSON
     public class Konyv
     {
 
-        public string cim { get; set;  }
-        public List<String> szerzok {  get; set; }
+        public string cim { get; set; }
+        public List<string> szerzok { get; set; }
+        public Kiado kiado { get; set; }
         public int oldalszam { get; set; }
-        public List<String> kategoriak { get; set; }
-        public int ar {  get; set; }
+        public List<string> kategoriak { get; set; }
+        public int ar { get; set; }
         public bool elkeszult { get; set; }
 
+        public string SzerzokSzoveg => szerzok != null ? string.Join(", ", szerzok) : "";
+        public string KategoriakSzoveg => kategoriak != null ? string.Join(", ", kategoriak) : "";
 
-        public Konyv(string cim, List<string> szerzok, int oldalszam, List<string> kategoriak, int ar, bool elkeszult)
+        public Konyv() {
+
+        }
+        public Konyv(string cim, List<string> szerzok, Kiado kiado, int oldalszam, List<string> kategoriak, int ar, bool elkeszult)
         {
             this.cim = cim;
             this.szerzok = szerzok;
+            this.kiado = kiado;
             this.oldalszam = oldalszam;
             this.kategoriak = kategoriak;
             this.ar = ar;
             this.elkeszult = elkeszult;
         }
+
 
     }
 }

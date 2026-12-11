@@ -5,13 +5,25 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekJSON"
         mc:Ignorable="d"
-        Title="MainWindow" Height="550" Width="800">
+        Title="MainWindow" Height="600" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid Grid.Column="1" x:Name="dataGrid"/>
+        <DataGrid Grid.Column="1" x:Name="dataGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding cim}" />
+                <DataGridTextColumn Header="Szerzők" Binding="{Binding SzerzokSzoveg}" />
+                <DataGridTextColumn Header="Kiadó" Binding="{Binding kiado.nev}" />
+                <DataGridTextColumn Header="Kiadás éve" Binding="{Binding kiado.kiadas_ev}" />
+                <DataGridTextColumn Header="Ország" Binding="{Binding kiado.orszag}" />
+                <DataGridTextColumn Header="Oldalszám" Binding="{Binding oldalszam}" />
+                <DataGridTextColumn Header="Kategóriák" Binding="{Binding KategoriakSzoveg}" />
+                <DataGridTextColumn Header="Ár" Binding="{Binding ar}" />
+                <DataGridCheckBoxColumn Header="Elkészült" Binding="{Binding elkeszult}" />
+            </DataGrid.Columns>
+        </DataGrid>
         <StackPanel Grid.Column="0">
             <Label Content="Cím"/>
             <TextBox x:Name="cim" Text="Harry Potter" Margin="5"/>
@@ -39,6 +51,8 @@
 
             <Label Content="Elkészült"/>
             <TextBox x:Name="elkeszult" Text="true" Margin="5"/>
+
+            <Button Content="Hozzáadás" Click="Hozzaadas" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>
