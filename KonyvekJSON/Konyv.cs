@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32.SafeHandles;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,6 +11,7 @@ namespace KonyvekJSON
         public string nev {  get; set; }
         public int kiadas_ev { get; set; }
         public string orszag { get; set; }
+
         public Kiado(string nev, int kiadas_ev, string orszag)
         {
             this.nev = nev;
@@ -27,6 +29,8 @@ namespace KonyvekJSON
         public List<String> kategoriak { get; set; }
         public int ar {  get; set; }
         public bool elkeszult { get; set; }
+
+
         public Konyv(string cim, List<string> szerzok, int oldalszam, List<string> kategoriak, int ar, bool elkeszult)
         {
             this.cim = cim;

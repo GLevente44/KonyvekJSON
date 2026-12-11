@@ -8,6 +8,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
+using System.Text.Json;
 
 namespace KonyvekJSON
 {
@@ -16,9 +18,20 @@ namespace KonyvekJSON
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Konyv> konyvek = new List<Konyv>();
         public MainWindow()
         {
             InitializeComponent();
+            Load();
         }
+
+        private void Load()
+        {
+            string konyvekString = File.ReadAllText("konyvek.json");
+            konyvek = JsonSerializer.Deserialize<List<Konyv>>(konyvekString);
+            dataGrid.ItemsSource = konyvek;
+        }
+
+
     }
 }
