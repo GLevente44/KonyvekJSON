@@ -43,9 +43,12 @@ namespace KonyvekJSON
             int.Parse(oldalSzam.Text),
             kategoriak.Text.Split(',').Select(k => k.Trim()).ToList(),
             int.Parse(ar.Text),
-            bool.Parse(elkeszult.Text));
-            konyvek.Add(k1);
+            elkeszult.IsChecked == true
+            );
 
+
+            konyvek.Add(k1);
+      
             dataGrid.Items.Refresh();
             var options = new JsonSerializerOptions
             {
@@ -93,7 +96,7 @@ namespace KonyvekJSON
                 k.oldalszam = int.Parse(oldalSzam.Text);
                 k.kategoriak = kategoriak.Text.Split(',').Select(k => k.Trim()).ToList();
                 k.ar = int.Parse(ar.Text);
-                k.elkeszult = bool.Parse(elkeszult.Text);
+                k.elkeszult = (bool)elkeszult.IsChecked;
                 Kiiras();
             }
         }
@@ -112,7 +115,7 @@ namespace KonyvekJSON
                 oldalSzam.Text = k.oldalszam.ToString();
                 kategoriak.Text = k.kategoriak.Select(k => k.Trim()).ToString();
                 ar.Text = k.ar.ToString();
-                elkeszult.Text = elkeszult.ToString();
+                elkeszult.IsChecked = k.elkeszult;
             }
         }
     }

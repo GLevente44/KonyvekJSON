@@ -50,7 +50,7 @@
             <TextBox x:Name="ar" Text="12000" Margin="5"/>
 
             <Label Content="Elkészült"/>
-            <TextBox x:Name="elkeszult" Text="true" Margin="5"/>
+            <CheckBox x:Name="elkeszult" Content="Elkészült" IsChecked="True" Margin="5"/>
 
             <Button Content="Hozzáadás" Click="Hozzaadas" Margin="5"/>
             <Button Content="Törlés" Click="Torles" Margin="5"/>
